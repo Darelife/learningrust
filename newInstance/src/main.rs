@@ -1,16 +1,13 @@
-use std::fs;
+use std::fs::read_to_string;
 
 fn main() {
-  // let text = fs::read_to_string("src/main.rs").expect("Unable to read file");
+  let result = func(String::from("abc.txt"));
+}
 
-  let text = fs::read_to_string("textttt.txt");
-
-  match text {
-    Ok(file_content) => {
-      println!("File read. Content: {:?}", file_content);
-    }
-    Err(e) => {
-      println!("Error reading file: {:?}", e);
-    }
+fn func(file_path: String) -> Result<String, String> {
+  let result = read_to_string(file_path);
+  match result {
+    Ok(text) => return Ok(text),
+    Err(e) => return Err(String::from("Contents not found")),
   }
 }
