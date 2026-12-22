@@ -1,20 +1,16 @@
-fn find_first_a(s: String) -> Option<i32> {
-  for (index, character) in s.chars().enumerate() {
-    if character == 'a' {
-      return Some(index as i32);
-    }
-  }
-  return None;
-}
+use std::fs;
 
 fn main() {
-  let my_string = String::from("hello world!!! aaaaaaaaaaaa");
-  match find_first_a(my_string) {
-    Some(index) => {
-      println!("Found 'a' at index: {}", index);
+  // let text = fs::read_to_string("src/main.rs").expect("Unable to read file");
+
+  let text = fs::read_to_string("textttt.txt");
+
+  match text {
+    Ok(file_content) => {
+      println!("File read. Content: {:?}", file_content);
     }
-    None => {
-      println!("'a' not found in the string.");
+    Err(e) => {
+      println!("Error reading file: {:?}", e);
     }
   }
 }
