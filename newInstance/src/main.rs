@@ -1,22 +1,15 @@
-struct Rect {
-  width: i32,
-  height: i32,
-}
-
-impl Rect {
-  fn area(&self) -> i32 {
-    self.width * self.height
-  }
-  fn get_area(rect: &Rect) -> i32 {
-    rect.width * rect.height
-  }
+enum Direction {
+  North,
+  East,
+  South,
+  West,
 }
 
 fn main() {
-  let rect = Rect {
-    width: 10,
-    height: 12,
-  };
-  println!("{}", rect.area());
-  println!("{}", Rect::get_area(&rect));
+  let my_direction = Direction::North;
+  move_around(my_direction);
+}
+
+fn move_around(direction: Direction) {
+  // logic
 }
