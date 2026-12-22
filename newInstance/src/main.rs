@@ -1,17 +1,20 @@
-enum Shape {
-  Rectangle(f64, f64),
-  Circle(f64),
+fn find_first_a(s: String) -> Option<i32> {
+  for (index, character) in s.chars().enumerate() {
+    if character == 'a' {
+      return Some(index as i32);
+    }
+  }
+  return None;
 }
 
 fn main() {
-  let rect = Shape::Rectangle(10.0, 20.0);
-  calculate_area(rect);
-}
-
-fn calculate_area(shape: Shape) -> f64 {
-  let area = match shape {
-    Shape::Rectangle(width, height) => width * height,
-    Shape::Circle(radius) => 3.14 * radius * radius,
-  };
-  area
+  let my_string = String::from("hello world!!! aaaaaaaaaaaa");
+  match find_first_a(my_string) {
+    Some(index) => {
+      println!("Found 'a' at index: {}", index);
+    }
+    None => {
+      println!("'a' not found in the string.");
+    }
+  }
 }
