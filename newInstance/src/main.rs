@@ -1,17 +1,22 @@
-struct User {
-  active: bool,
-  username: String,
+struct Rect {
+  width: i32,
+  height: i32,
+}
+
+impl Rect {
+  fn area(&self) -> i32 {
+    self.width * self.height
+  }
+  fn get_area(rect: &Rect) -> i32 {
+    rect.width * rect.height
+  }
 }
 
 fn main() {
-  let user1 = User {
-    active: true,
-    username: String::from("darelife"),
+  let rect = Rect {
+    width: 10,
+    height: 12,
   };
-  if user1.active {
-    println!("{} is active", user1.username);
-  } else {
-    println!("{} is inactive", user1.username);
-  }
-  // println!((user1.active?"The user is active":"The user is inactive"));
+  println!("{}", rect.area());
+  println!("{}", Rect::get_area(&rect));
 }
